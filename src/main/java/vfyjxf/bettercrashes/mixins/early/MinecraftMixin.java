@@ -322,6 +322,9 @@ public abstract class MinecraftMixin implements MinecraftExt {
         if (betterCrashes$shouldGenerateCrashLog()) {
             CrashUtils.outputReport(report);
         }
+        if (!Display.isCreated()) {
+            System.exit(report.getFile() != null ? -1 : -2);
+        }
         try {
             mcResourceManager = new SimpleReloadableResourceManager(metadataSerializer_);
             renderEngine = new TextureManager(mcResourceManager);
